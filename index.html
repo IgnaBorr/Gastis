@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#13181c">
+  <meta name="description" content="Ribera Films · Panel privado de gestión financiera para producciones audiovisuales.">
+  <title>Ribera Films — Finanzas</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-brand-panel">
+      <div class="brand-sign"><span class="brand-emblem">R<span class="brand-emblem-dot">.</span></span><span>RIBERA<br>FILMS</span></div>
+      <div class="auth-brand-bottom">
+        <span class="eyebrow light">CONTROL DE PRODUCCIÓN</span>
+        <h1>Las buenas historias<br><em>también</em> cierran números.</h1>
+        <p>Administración financiera diseñada para cada etapa de una producción audiovisual.</p>
+        <div class="brand-panel-details"><span>01 / PRODUCIR</span><span>02 / ADMINISTRAR</span><span>03 / CRECER</span></div>
+      </div>
+      <div class="auth-shape auth-shape-one"></div><div class="auth-shape auth-shape-two"></div>
+    </div>
+    <div class="auth-form-panel">
+      <div id="auth-box" class="auth-box">
+        <div class="eyebrow">ESPACIO PRIVADO</div>
+        <h2 id="auth-title">Bienvenido de nuevo.</h2>
+        <p id="auth-subtitle" class="muted">Ingresá con tu cuenta para acceder a las finanzas de Ribera Films.</p>
+        <form id="auth-form" autocomplete="on">
+          <label class="form-field">Correo electrónico<input id="auth-email" name="email" type="email" placeholder="nombre@riberafilms.com" autocomplete="email" required></label>
+          <label class="form-field">Contraseña<input id="auth-password" name="password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" autocomplete="current-password" required></label>
+          <button id="auth-submit" class="btn btn-primary auth-submit" type="submit">Ingresar <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="auth-message" class="auth-message" role="status" hidden></div>
+        <p class="auth-alternate"><button id="auth-switch" class="text-link" type="button">Crear una cuenta</button><span class="auth-separator"> · </span><button id="auth-forgot" class="text-link" type="button">Recuperar contraseña</button></p>
+      </div>
+      <div class="auth-footer">© <span id="auth-year"></span> RIBERA FILMS <span>·</span> ACCESO RESTRINGIDO</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <div id="mobile-overlay" class="mobile-overlay" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-brand"><span class="brand-mark">R<span>.</span></span><div><strong>RIBERA</strong><small>F I L M S</small></div></div>
+      <div class="sidebar-workspace"><span class="workspace-dot"></span><div><span class="workspace-label">WORKSPACE</span><strong>Finanzas & Producción</strong></div><span class="workspace-chevron">⌄</span></div>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="sidebar-nav" id="nav-links">
+        <button class="nav-link active" type="button" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span>Resumen<span class="nav-arrow">›</span></button>
+        <button class="nav-link" type="button" data-page="transactions"><span class="nav-icon" data-icon="arrows"></span>Movimientos<span class="nav-arrow">›</span></button>
+        <button class="nav-link" type="button" data-page="projects"><span class="nav-icon" data-icon="clapper"></span>Producciones<span class="nav-arrow">›</span></button>
+        <button class="nav-link" type="button" data-page="reports"><span class="nav-icon" data-icon="chart"></span>Reportes<span class="nav-arrow">›</span></button>
+      </nav>
+      <div class="sidebar-label sidebar-label-secondary">ADMINISTRACIÓN</div>
+      <nav class="sidebar-nav"><button class="nav-link" type="button" data-page="team"><span class="nav-icon" data-icon="users"></span>Equipo<span class="nav-arrow">›</span></button><button class="nav-link" type="button" data-page="settings"><span class="nav-icon" data-icon="settings"></span>Configuración<span class="nav-arrow">›</span></button></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tiny-film">✳</span><div><strong>Tu rodaje, en orden.</strong><p>Centralizá el presupuesto y cada movimiento en un solo lugar.</p></div></div>
+        <button id="sidebar-user" type="button" class="sidebar-user"><span id="sidebar-avatar" class="user-avatar">RF</span><span class="sidebar-user-info"><strong id="sidebar-username">Modo demostración</strong><small id="sidebar-role">Solo este navegador</small></span><span data-icon="more" class="sidebar-user-more"></span></button>
+      </div>
+    </aside>
+
+    <div class="app-layout">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menu-toggle" type="button" class="icon-button mobile-menu" aria-label="Abrir menú"><span data-icon="menu"></span></button><div class="breadcrumbs"><span>Ribera Films</span><span class="breadcrumb-divider">/</span><strong id="breadcrumb-current">Resumen</strong></div></div>
+        <div class="topbar-right"><span id="cloud-state" class="state-indicator"><span class="state-dot"></span> Modo demo</span><button id="sync-button" type="button" class="icon-button" title="Actualizar datos" aria-label="Actualizar datos"><span data-icon="refresh"></span></button><div class="topbar-avatar" id="topbar-avatar">RF</div></div>
+      </header>
+      <main class="main-content" id="page-content" aria-live="polite"></main>
+      <footer class="app-footer"><span>RIBERA FILMS <span class="footer-sep">/</span> GESTIÓN FINANCIERA</span><span>Hecho para producir con criterio.</span></footer>
+    </div>
+  </div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
